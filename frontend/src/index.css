@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #f4f6f9;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #1f2937;
+}
+
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* small grey label shown above card titles / page titles */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #1d4ed8;
+  color: white;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: #1e40af;
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  background: white;
+}
+.btn-ghost:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* cards that react on hover */
+.card-hover:hover {
+  border-color: #9db7f0;
+}
+
+/* dotted line used inside the score card */
+.ticket-perf {
+  border-top: 1px dashed #d1d5db;
+  height: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Animated page backdrops (see components/PageBackdrop.jsx)           */
+/* ------------------------------------------------------------------ */
+.backdrop {
+  position: fixed;
+  top: 4rem;
+  left: 15rem; /* sidebar width (w-60) */
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.backdrop-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backdrop-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.32;
+  animation: blob-drift 18s ease-in-out infinite alternate;
+}
+.svg-fill-box {
+  transform-box: fill-box;
+}
+
+@keyframes blob-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(40px, -30px, 0) scale(1.15); }
+}
+@keyframes bd-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-18px); }
+}
+@keyframes bd-float-slow {
+  0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translate(10px, -22px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+}
+@keyframes bd-ring {
+  0%   { transform: scale(0.4); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes bd-ecg {
+  from { stroke-dashoffset: 1600; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes bd-beat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.06); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.04); }
+}
+@keyframes bd-grow {
+  0%, 100% { transform: scaleY(0.55); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes bd-rise {
+  0%   { transform: translateY(40px); opacity: 0; }
+  15%  { opacity: 0.9; }
+  100% { transform: translateY(-420px); opacity: 0; }
+}
+@keyframes bd-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bd-flow {
+  to { stroke-dashoffset: -60; }
+}
+@keyframes bd-wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes bd-pop {
+  0%, 100% { transform: scale(0.9); opacity: 0.5; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+
+.bd-float      { animation: bd-float 7s ease-in-out infinite; }
+.bd-float-slow { animation: bd-float-slow 11s ease-in-out infinite; }
+.bd-ring       { animation: bd-ring 5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.bd-ecg        { stroke-dasharray: 1600; animation: bd-ecg 5s linear infinite; }
+.bd-beat       { animation: bd-beat 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bd-grow       { animation: bd-grow 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
+.bd-rise       { animation: bd-rise 14s linear infinite; }
+.bd-spin       { animation: bd-spin 60s linear infinite; transform-box: fill-box; transform-origin: center; }
+.bd-flow       { stroke-dasharray: 8 12; animation: bd-flow 2.4s linear infinite; }
+.bd-wave       { animation: bd-wave 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bd-pop        { animation: bd-pop 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* content floats above the backdrop; cards become softly translucent so the art shows through */
+.page-main { position: relative; z-index: 1; }
+.page-main .bg-white {
+  background-color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 1023px) {
+  .backdrop { left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop *, .backdrop-blob { animation: none !important; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Voice assistant                                                     */
+/* ------------------------------------------------------------------ */
+@keyframes mic-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.45); }
+  100% { box-shadow: 0 0 0 16px rgba(29, 78, 216, 0); }
+}
+.mic-listening { animation: mic-pulse 1.3s ease-out infinite; }
+@keyframes voice-bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50%      { transform: scaleY(1); }
+}
+.voice-bar {
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  animation: voice-bar 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic-listening, .voice-bar { animation: none; }
+}

@@ -1,0 +1,274 @@
+/* Colours of the login page - change them here only */
+:root {
+  --login-dark: #115e59;
+  --login-main: #0d9488;
+  --login-accent: #0e7490;
+  --login-light: #99f6e4;
+}
+
+/* Login page - left side animation */
+
+.login-left {
+  background: linear-gradient(160deg, var(--login-dark), var(--login-accent));
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+
+/* logo */
+.logo-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-box {
+  width: 110px;
+  height: 110px;
+  background: #fff;
+  color: var(--login-dark);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logo-float 4s ease-in-out infinite;
+}
+
+/* rings coming out from the logo */
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  animation: ring-grow 4s ease-out infinite;
+}
+.ring.two {
+  animation-delay: 1.3s;
+}
+.ring.three {
+  animation-delay: 2.6s;
+}
+
+/* heartbeat line inside the logo */
+.beat {
+  stroke-dasharray: 100;
+  animation: beat-draw 2.6s ease-in-out infinite;
+}
+
+/* text under the logo */
+.brand-name {
+  margin-top: 28px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fade-up 0.8s ease-out 0.3s forwards;
+}
+.tagline {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--login-light);
+  opacity: 0;
+  animation: fade-up 0.8s ease-out 0.7s forwards;
+}
+
+/* small cards about the project, floating in the background */
+.chip {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+  animation: chip-float 6s ease-in-out infinite;
+}
+.c1 { top: 9%; left: 8%; }
+.c2 { top: 16%; right: 7%; animation-delay: 1.2s; }
+.c3 { bottom: 18%; left: 7%; animation-delay: 2.4s; }
+.c4 { bottom: 9%; right: 8%; animation-delay: 3.6s; }
+
+/* soft glowing circles in the background */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: 0;
+}
+.glow-one {
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  left: -80px;
+  background: rgba(45, 212, 191, 0.25);
+  animation: glow-move 12s ease-in-out infinite;
+}
+.glow-two {
+  width: 340px;
+  height: 340px;
+  bottom: -100px;
+  right: -90px;
+  background: rgba(34, 211, 238, 0.25);
+  animation: glow-move 15s ease-in-out infinite reverse;
+}
+
+/* right side - background behind the login form */
+.login-right {
+  position: relative;
+  overflow: hidden;
+  /* this gradient shows if the images are missing */
+  background: linear-gradient(120deg, #ccfbf1, #cffafe, #d1fae5, #ccfbf1);
+  background-size: 300% 300%;
+  animation: gradient-move 14s ease infinite;
+}
+
+/* images that change one after another */
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: slide-show 18s ease-in-out infinite;
+}
+.bg-slide.s1 { background-image: url("/images/bg1.jpg"); animation-delay: 0s; }
+.bg-slide.s2 { background-image: url("/images/bg2.jpg"); animation-delay: 6s; }
+.bg-slide.s3 { background-image: url("/images/bg3.jpg"); animation-delay: 12s; }
+
+/* dark layer so the form is easy to read */
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 47, 46, 0.5);
+}
+
+/* round bubbles going up */
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  animation: bubble-up 12s linear infinite;
+}
+.b1 { left: 10%; width: 40px; height: 40px; animation-delay: 0s; }
+.b2 { left: 30%; width: 22px; height: 22px; animation-delay: 3s; }
+.b3 { left: 55%; width: 54px; height: 54px; animation-delay: 6s; }
+.b4 { left: 75%; width: 30px; height: 30px; animation-delay: 1.5s; }
+.b5 { left: 90%; width: 18px; height: 18px; animation-delay: 8s; }
+
+/* make the button, links and inputs use the same colour */
+.login-card .btn-primary {
+  background-color: var(--login-main);
+}
+.login-card .btn-primary:hover {
+  background-color: var(--login-dark);
+}
+.login-card .text-brand {
+  color: var(--login-main);
+}
+.login-card input:focus {
+  border-color: var(--login-main);
+}
+.login-card input[type="checkbox"] {
+  accent-color: var(--login-main);
+}
+
+/* the white box with email and password */
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(6px);
+  animation: card-in 0.8s ease-out;
+}
+
+/* keyframes */
+@keyframes slide-show {
+  0% { opacity: 0; transform: scale(1); }
+  8% { opacity: 1; }
+  33% { opacity: 1; transform: scale(1.12); }
+  41% { opacity: 0; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes bubble-up {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes ring-grow {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes beat-draw {
+  0% { stroke-dashoffset: 100; }
+  55% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes glow-move {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, 30px); }
+}
+
+/* turn off animation if the user does not want motion */
+@media (prefers-reduced-motion: reduce) {
+  .logo-box, .ring, .beat, .chip, .glow, .login-right, .bubble, .login-card {
+    animation: none;
+  }
+  .bg-slide {
+    animation: none;
+  }
+  .bg-slide.s1 {
+    opacity: 1;
+  }
+  .brand-name, .tagline {
+    animation: none;
+    opacity: 1;
+  }
+}
