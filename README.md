@@ -65,15 +65,10 @@ insuresync-ai/
 ### 1. Backend
 
 ```bash
-cd "C:\Users\Admin\Downloads\Smart-Insurence-recommandation-system-main\Smart-Insurence-recommandation-system-main"
-deactivate
-Remove-Item -Recurse -Force venv
-cd backend
-Remove-Item -Recurse -Force venv
-python -m venv venv
+cd "C:\Users\Admin\Downloads\Smart-Insurence-recommandation-system-main\Smart-Insurence-recommandation-system-main\backend"
+dir
 venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env
 python -m app.seed
 uvicorn app.main:app --reload --port 8000
 ```
@@ -89,11 +84,9 @@ API docs (Swagger UI) are then live at `http://localhost:8000/docs`.
 
 ```bash
 cd "C:\Users\Admin\Downloads\Smart-Insurence-recommandation-system-main\Smart-Insurence-recommandation-system-main\frontend"
-Remove-Item -Recurse -Force node_modules
 npm install
 npm run dev
 ```
-
 Visit `http://localhost:5173`. The dev server proxies `/api` and `/ws` to `http://localhost:8000`, so both servers need to be running.
 
 ### 3. Optional: switch to PostgreSQL
