@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=C:\Users\Admin\Downloads\InsureSync-AI-voice-advisor\InsureSync-AI-Smart-Insurance-Recommendations-System-main\backend\venv
+set VIRTUAL_ENV=C:\Users\Admin\Downloads\Smart-Insurence-recommandation-system-main\Smart-Insurence-recommandation-system-main\backend\venv
 
 if not defined PROMPT set PROMPT=$P$G
 

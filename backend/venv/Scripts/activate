@@ -38,7 +38,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="C:\Users\Admin\Downloads\InsureSync-AI-voice-advisor\InsureSync-AI-Smart-Insurance-Recommendations-System-main\backend\venv"
+VIRTUAL_ENV="C:\Users\Admin\Downloads\Smart-Insurence-recommandation-system-main\Smart-Insurence-recommandation-system-main\backend\venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"

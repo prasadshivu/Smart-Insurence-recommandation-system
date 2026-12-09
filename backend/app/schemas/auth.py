@@ -19,3 +19,7 @@ class TokenResponse(BaseModel):
     role: str
     full_name: str
     user_id: int
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr
+    full_name: str
+    new_password: str = Field(min_length=6)
